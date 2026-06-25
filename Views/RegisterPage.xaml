@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Fitness_App.Views.RegisterPage"
+             Title="Register"
+             BackgroundColor="#F5F5F5">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text=" Fitness App" FontSize="40" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="#FF6B6B" />
+            <Label Text="Crează-ți un cont nou" FontSize="18" HorizontalTextAlignment="Center" TextColor="#666" />
+
+            <BoxView HeightRequest="1" Color="#DDD" Margin="0,10" />
+
+            <Label Text="Nume complet" FontSize="14" FontAttributes="Bold" Margin="0,10,0,5" />
+            <Border Stroke="#DDD" StrokeThickness="1" Padding="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <Entry x:Name="NameEntry" 
+                       Placeholder="ex: Ion Popescu" />
+            </Border>
+
+            <Label Text="Email" FontSize="14" FontAttributes="Bold" Margin="0,10,0,5" />
+            <Border Stroke="#DDD" StrokeThickness="1" Padding="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <Entry x:Name="EmailEntry" 
+                       Placeholder="exemplu@email.com" 
+                       Keyboard="Email" />
+            </Border>
+
+            <Label Text="Parolă" FontSize="14" FontAttributes="Bold" Margin="0,10,0,5" />
+            <Border Stroke="#DDD" StrokeThickness="1" Padding="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <Entry x:Name="PasswordEntry" 
+                       Placeholder="Minim 6 caractere" 
+                       IsPassword="True" />
+            </Border>
+
+            <Label Text="Confirma parola" FontSize="14" FontAttributes="Bold" Margin="0,10,0,5" />
+            <Border Stroke="#DDD" StrokeThickness="1" Padding="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <Entry x:Name="ConfirmPasswordEntry" 
+                       Placeholder="Introdu parola din nou" 
+                       IsPassword="True" />
+            </Border>
+
+            <Button Text=" Creare cont" 
+                    Clicked="OnRegisterClicked" 
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    Padding="10"
+                    Margin="0,20,0,0"
+                    CornerRadius="8" />
+
+            <Button Text="⬅ Înapoi la login" 
+                    Clicked="OnBackClicked" 
+                    BackgroundColor="#666"
+                    TextColor="White"
+                    Padding="10"
+                    CornerRadius="8" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

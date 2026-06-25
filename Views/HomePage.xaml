@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Fitness_App.Views.HomePage"
+             Title="Home">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Bun venit la Fitness App! "
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Frame BorderColor="LightBlue" CornerRadius="10" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Progres zilei" FontSize="20" FontAttributes="Bold" />
+                    <Label x:Name="NetCaloriesLabel"
+                           Text="Calorii nete: 0 kcal"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="Blue" />
+                    <Label x:Name="CaloriesRemainingLabel"
+                           Text="Calorii rămase: 2000 kcal"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="Green" />
+                    <ProgressBar x:Name="CaloriesProgressBar" Progress="0" HeightRequest="25" />
+                    <Label x:Name="ProgressPercentageLabel"
+                           Text="Progres: 0%"
+                           FontSize="12"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BorderColor="Orange" CornerRadius="10" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Detalii calorii" FontSize="20" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="5" Grid.Column="0">
+                            <Label Text="Consumate" FontSize="12" FontAttributes="Bold" />
+                            <Label x:Name="CaloriesConsumedLabel"
+                                   Text="0 kcal"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="Red" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5" Grid.Column="1">
+                            <Label Text="Arse" FontSize="12" FontAttributes="Bold" />
+                            <Label x:Name="CaloriesBurnedLabel"
+                                   Text="0 kcal"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="Green" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BorderColor="LightCoral" CornerRadius="10" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Exerciții azi" FontSize="20" FontAttributes="Bold" />
+
+                    <ProgressBar x:Name="ExercisesProgressBar" Progress="0" HeightRequest="20" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Label x:Name="ExercisesDoneLabel"
+                               Text="Completate: 0 / 5"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="Green"
+                               Grid.Column="0" />
+                        <Label x:Name="ExercisesLeftLabel"
+                               Text="Rămase: 5"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="OrangeRed"
+                               Grid.Column="1" />
+                    </Grid>
+
+                    <Label x:Name="ExercisesStatusLabel"
+                           Text="Nu ai completat niciun exercițiu azi."
+                           FontSize="13"
+                           TextColor="Gray"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BorderColor="#4CAF50" CornerRadius="10" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Calculator calorii zilnice"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               Grid.Column="0"
+                               VerticalOptions="Center" />
+                        <Button x:Name="ToggleCalculatorButton"
+                                Text="▼ Deschide"
+                                Grid.Column="1"
+                                FontSize="13"
+                                Padding="10,5"
+                                BackgroundColor="#4CAF50"
+                                TextColor="White"
+                                CornerRadius="8"
+                                Clicked="OnToggleCalculatorClicked" />
+                    </Grid>
+
+                    <VerticalStackLayout x:Name="CalculatorContent"
+                                         IsVisible="False"
+                                         Spacing="12">
+
+                        <Label Text="Gen" FontSize="14" FontAttributes="Bold" />
+                        <HorizontalStackLayout Spacing="10">
+                            <RadioButton x:Name="RadioMasculin"
+                                         Content="Masculin"
+                                         IsChecked="True"
+                                         CheckedChanged="OnGenChanged" />
+                            <RadioButton x:Name="RadioFeminin"
+                                         Content="Feminin"
+                                         CheckedChanged="OnGenChanged" />
+                        </HorizontalStackLayout>
+
+                        <Label Text="Vârstă (ani)" FontSize="14" FontAttributes="Bold" />
+                        <Entry x:Name="VarstaEntry"
+                               Placeholder="ex: 25"
+                               Keyboard="Numeric"
+                               Text="25"
+                               TextChanged="OnCalculatorInputChanged" />
+
+                        <Label Text="Înălțime (cm)" FontSize="14" FontAttributes="Bold" />
+                        <Entry x:Name="InaltimeEntry"
+                               Placeholder="ex: 175"
+                               Keyboard="Numeric"
+                               Text="175"
+                               TextChanged="OnCalculatorInputChanged" />
+
+                        <Label Text="Greutate actuală (kg)" FontSize="14" FontAttributes="Bold" />
+                        <Entry x:Name="GreutateActualaEntry"
+                               Placeholder="ex: 80"
+                               Keyboard="Numeric"
+                               Text="80"
+                               TextChanged="OnCalculatorInputChanged" />
+
+                        <Label Text="Greutate dorită (kg)" FontSize="14" FontAttributes="Bold" />
+                        <Entry x:Name="GreutateDoritaEntry"
+                               Placeholder="ex: 72"
+                               Keyboard="Numeric"
+                               Text="72"
+                               TextChanged="OnCalculatorInputChanged" />
+
+                        <Label Text="Nivel de activitate" FontSize="14" FontAttributes="Bold" />
+                        <Picker x:Name="ActivitatePicker"
+                                SelectedIndexChanged="OnCalculatorInputChanged">
+                            <Picker.Items>
+                                <x:String>Sedentar (fără sport)</x:String>
+                                <x:String>Ușor activ (1-3 zile/săpt.)</x:String>
+                                <x:String>Moderat activ (3-5 zile/săpt.)</x:String>
+                                <x:String>Foarte activ (6-7 zile/săpt.)</x:String>
+                                <x:String>Extrem de activ (sportiv)</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+
+                        <Button Text="Calculează"
+                                BackgroundColor="#4CAF50"
+                                TextColor="White"
+                                CornerRadius="8"
+                                FontAttributes="Bold"
+                                Clicked="OnCalculeazaClicked" />
+
+                        <Frame x:Name="RezultateFrame"
+                               IsVisible="False"
+                               BorderColor="#E0E0E0"
+                               CornerRadius="8"
+                               Padding="12"
+                               BackgroundColor="#F9F9F9">
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label Text="📋 Rezultate" FontSize="16" FontAttributes="Bold" />
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <Frame Grid.Column="0" BorderColor="#E0E0E0" CornerRadius="6" Padding="10">
+                                        <VerticalStackLayout>
+                                            <Label Text="Metabolism bazal" FontSize="11" TextColor="Gray" />
+                                            <Label x:Name="BmrLabel" Text="— kcal" FontSize="16" FontAttributes="Bold" TextColor="#2196F3" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                    <Frame Grid.Column="1" BorderColor="#E0E0E0" CornerRadius="6" Padding="10">
+                                        <VerticalStackLayout>
+                                            <Label Text="Calorii totale zilnice" FontSize="11" TextColor="Gray" />
+                                            <Label x:Name="TdeeLabel" Text="— kcal" FontSize="16" FontAttributes="Bold" TextColor="#FF9800" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </Grid>
+
+
+                                <Frame BorderColor="#E0E0E0" CornerRadius="6" Padding="10">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="Greutate medie (actuală + dorită) / 2"
+                                               FontSize="13"
+                                               VerticalOptions="Center"
+                                               Grid.Column="0" />
+                                        <Label x:Name="GreutateMedieLabel"
+                                               Text="— kg"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#9C27B0"
+                                               Grid.Column="1"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </Frame>
+
+
+                                <Label Text=" Calorii recomandate după obiectiv"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       Margin="0,4,0,0" />
+
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+
+
+                                    <Frame Grid.Column="0" BorderColor="#2196F3" CornerRadius="6" Padding="8">
+                                        <VerticalStackLayout>
+                                            <Label Text="Slăbire" FontSize="11" FontAttributes="Bold" TextColor="#2196F3" />
+                                            <Label x:Name="CalSlabireLabel" Text="—" FontSize="15" FontAttributes="Bold" />
+                                            <Label Text="kcal/zi" FontSize="10" TextColor="Gray" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+
+
+                                    <Frame Grid.Column="1" BorderColor="#4CAF50" CornerRadius="6" Padding="8">
+                                        <VerticalStackLayout>
+                                            <Label Text="Menținere" FontSize="11" FontAttributes="Bold" TextColor="#4CAF50" />
+                                            <Label x:Name="CalMentinereLabel" Text="—" FontSize="15" FontAttributes="Bold" />
+                                            <Label Text="kcal/zi" FontSize="10" TextColor="Gray" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+
+
+                                    <Frame Grid.Column="2" BorderColor="#FF5722" CornerRadius="6" Padding="8">
+                                        <VerticalStackLayout>
+                                            <Label Text="Masă musc." FontSize="11" FontAttributes="Bold" TextColor="#FF5722" />
+                                            <Label x:Name="CalMasaLabel" Text="—" FontSize="15" FontAttributes="Bold" />
+                                            <Label Text="kcal/zi" FontSize="10" TextColor="Gray" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </Grid>
+
+
+
+                                <Frame BorderColor="#E0E0E0" CornerRadius="6" Padding="10">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="Indice masă corporală (BMI)" FontSize="12" FontAttributes="Bold" />
+                                        <Label x:Name="BmiLabel" Text="—" FontSize="16" FontAttributes="Bold" />
+                                        <Label x:Name="BmiStatusLabel" Text="" FontSize="12" TextColor="Gray" />
+                                    </VerticalStackLayout>
+                                </Frame>
+
+
+
+                                <Button x:Name="AplicaObiectivButton"
+                                        Text=" Aplică obiectivul de menținere ca scop zilnic"
+                                        BackgroundColor="#4CAF50"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        FontSize="13"
+                                        Clicked="OnAplicaObiectivClicked" />
+
+                                <Label Text="* Calculat cu formula Mifflin-St Jeor folosind media dintre greutatea actuală și cea dorită."
+                                       FontSize="11"
+                                       TextColor="Gray"
+                                       FontAttributes="Italic" />
+                            </VerticalStackLayout>
+                        </Frame>
+
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text=" Plan săptămânal"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+            <Frame BorderColor="LightGray" CornerRadius="10" Padding="15">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Luni: Antrenament complet" FontSize="14" />
+                    <Label Text="Marți: Cardio" FontSize="14" />
+                    <Label Text="Miercuri: Forță" FontSize="14" />
+                    <Label Text="Joi: Cardio" FontSize="14" />
+                    <Label Text="Vineri: Forță" FontSize="14" />
+                    <Label Text="Sâmbătă: Cardio" FontSize="14" />
+                    <Label Text="Duminică: Odihnă" FontSize="14" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
